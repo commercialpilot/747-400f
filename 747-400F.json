@@ -1,0 +1,167 @@
+{
+  "name": "Boeing 747-400F",
+  "id": "b747_400f",
+  "version": "4.0",
+  "mass": 165000,
+  "maxFuel": 173000,
+  "maxPayload": 112600,
+  "dragFactor": 0.019,
+  "minimumPivotingVelocity": 12,
+  "tailconeRadius": 2.1,
+  "inertia": [82000000, 125000000, 155000000],
+  "cg": [0, 0.8, -0.2],
+  "autoPilot": {
+    "pitchPid": [0.8, 0.05, 0.2],
+    "rollPid": [0.6, 0.02, 0.15],
+    "yawPid": [0.5, 0.01, 0.1],
+    "throttlePid": [0.05, 0.002, 0.01]
+  },
+  "controls": {
+    "throttle": {
+      "type": "exponential",
+      "curve": 1.4,
+      "spoolUpTime": 4.2,
+      "spoolDownTime": 3.5,
+      "idleRpm": 0.22,
+      "reverseThrustRatio": -0.35
+    },
+    "cargoDoors": {
+      "value": 0,
+      "step": 0.01,
+      "min": 0,
+      "max": 1,
+      "key": "shift+c"
+    }
+  },
+  "soundDefinitions": {
+    "engine": {
+      "src": "https://www.geo-fs.com/models/sounds/jet_high_bypass.mp3",
+      "pitch": 0.75,
+      "volume": 0.95,
+      "rpmScale": true
+    },
+    "hydraulic": {
+      "src": "https://www.geo-fs.com/models/sounds/hydraulic.mp3",
+      "volume": 0.6
+    }
+  },
+  "cameras": [
+    {
+      "name": "Cockpit",
+      "type": "cockpit",
+      "position": [0, 28.5, 3.2],
+      "fov": 60
+    },
+    {
+      "name": "Chase",
+      "type": "chase",
+      "position": [0, -68, 13],
+      "fov": 45
+    },
+    {
+      "name": "Nose Loader View",
+      "type": "fixed",
+      "position": [12, 34, 1.5],
+      "target": [0, 26, 1.0],
+      "fov": 50
+    }
+  ],
+  "parts": [
+    {
+      "name": "fuselage",
+      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/fuselage.gltf",
+      "position": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    {
+      "name": "nose_cargo_door",
+      "parent": "fuselage",
+      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/nose_door.gltf",
+      "position": [0, 25.4, 1.8],
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": [1, 0, 0],
+          "value": "cargoDoors",
+          "ratio": 65,
+          "min": 0,
+          "max": 65
+        }
+      ]
+    },
+    {
+      "name": "lower_forward_cargo_door",
+      "parent": "fuselage",
+      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/lower_fwd_door.gltf",
+      "position": [2.9, 14.2, -1.6],
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": [0, 1, 0],
+          "value": "cargoDoors",
+          "ratio": 115,
+          "min": 0,
+          "max": 115
+        }
+      ]
+    },
+    {
+      "name": "lower_aft_cargo_door",
+      "parent": "fuselage",
+      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/lower_aft_door.gltf",
+      "position": [2.9, -15.8, -1.5],
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": [0, 1, 0],
+          "value": "cargoDoors",
+          "ratio": 115,
+          "min": 0,
+          "max": 115
+        }
+      ]
+    }
+  ],
+  "engines": [
+    {
+      "name": "Engine 1",
+      "position": [-21.5, 8.2, -1.8],
+      "thrust": 282000,
+      "direction": [0, 1, 0],
+      "control": "throttle",
+      "bypassRatio": 5.0
+    },
+    {
+      "name": "Engine 2",
+      "position": [-11.2, 14.5, -2.4],
+      "thrust": 282000,
+      "direction": [0, 1, 0],
+      "control": "throttle",
+      "bypassRatio": 5.0
+    },
+    {
+      "name": "Engine 3",
+      "position": [11.2, 14.5, -2.4],
+      "thrust": 282000,
+      "direction": [0, 1, 0],
+      "control": "throttle",
+      "bypassRatio": 5.0
+    },
+    {
+      "name": "Engine 4",
+      "position": [21.5, 8.2, -1.8],
+      "thrust": 282000,
+      "direction": [0, 1, 0],
+      "control": "throttle",
+      "bypassRatio": 5.0
+    }
+  ],
+  "airfoils": [
+    {
+      "name": "Left Wing",
+      "position": [-12, 0, 0],
+      "area": 262.5,
+      "liftCoeff": 1.24,
+      "zeroLiftAngle": -1.5,
+      "dragCoeff": 0.017,
+      "stall
