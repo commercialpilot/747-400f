@@ -35,13 +35,13 @@
   },
   "soundDefinitions": {
     "engine": {
-      "src": "https://www.geo-fs.com/models/sounds/jet_high_bypass.mp3",
+      "src": "high.mp3",
       "pitch": 0.75,
       "volume": 0.95,
       "rpmScale": true
     },
-    "hydraulic": {
-      "src": "https://www.geo-fs.com/models/sounds/hydraulic.mp3",
+    "flaps": {
+      "src": "flaps.mp3",
       "volume": 0.6
     }
   },
@@ -69,59 +69,10 @@
   "parts": [
     {
       "name": "fuselage",
-      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/fuselage.gltf",
+      "model": "747 final.glb",
       "position": [0, 0, 0],
       "scale": [1, 1, 1]
     },
-    {
-      "name": "nose_cargo_door",
-      "parent": "fuselage",
-      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/nose_door.gltf",
-      "position": [0, 25.4, 1.8],
-      "animations": [
-        {
-          "type": "rotate",
-          "axis": [1, 0, 0],
-          "value": "cargoDoors",
-          "ratio": 65,
-          "min": 0,
-          "max": 65
-        }
-      ]
-    },
-    {
-      "name": "lower_forward_cargo_door",
-      "parent": "fuselage",
-      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/lower_fwd_door.gltf",
-      "position": [2.9, 14.2, -1.6],
-      "animations": [
-        {
-          "type": "rotate",
-          "axis": [0, 1, 0],
-          "value": "cargoDoors",
-          "ratio": 115,
-          "min": 0,
-          "max": 115
-        }
-      ]
-    },
-    {
-      "name": "lower_aft_cargo_door",
-      "parent": "fuselage",
-      "model": "https://www.geo-fs.com/models/aircraft/b747_400f/lower_aft_door.gltf",
-      "position": [2.9, -15.8, -1.5],
-      "animations": [
-        {
-          "type": "rotate",
-          "axis": [0, 1, 0],
-          "value": "cargoDoors",
-          "ratio": 115,
-          "min": 0,
-          "max": 115
-        }
-      ]
-    }
-  ],
   "engines": [
     {
       "name": "Engine 1",
